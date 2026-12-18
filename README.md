@@ -1,4 +1,4 @@
-# gar-board-m5stickc-plus2
+# evv-board-m5stickc-plus2
 
 M5Stack StickC-Plus2の基板情報とArduino用I/Oアダプターです。
 Productがsubmoduleで固定し、gar-toolsのcompositionから利用します。
