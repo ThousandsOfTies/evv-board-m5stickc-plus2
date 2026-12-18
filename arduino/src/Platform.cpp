@@ -1,5 +1,5 @@
-#include "GarStickCPlus2.h"
-#include "gar_board_config.h"
+#include "EvvStickCPlus2.h"
+#include "evv_board_config.h"
 #include <Arduino.h>
 #include <M5Unified.h>
 #include <BluetoothSerial.h>
@@ -25,7 +25,7 @@ std::atomic<uint32_t> confirmNumber{UINT32_MAX};
 std::atomic<int> authenticationResult{0};
 unsigned observedEpoch=0;
 lv_disp_buf_t drawBuffer;
-lv_color_t pixels[gar_board::display::width*16];
+lv_color_t pixels[evv_board::display::width*16];
 uint32_t clockAt=0,batteryAt=0;
 
 void flush(lv_disp_drv_t* driver,const lv_area_t* area,lv_color_t* colors) {
@@ -68,14 +68,14 @@ void readSpp() {
 }
 void begin(const Options& options,Hooks hooks) {
   callbacks=std::move(hooks);
-  pinMode(gar_board::power::hold_gpio,OUTPUT);digitalWrite(gar_board::power::hold_gpio,HIGH);
-  Serial.begin(gar_board::usb::baud);
+  pinMode(evv_board::power::hold_gpio,OUTPUT);digitalWrite(evv_board::power::hold_gpio,HIGH);
+  Serial.begin(evv_board::usb::baud);
   auto config=M5.config();config.internal_mic=false;config.internal_spk=false;
   config.fallback_board=m5::board_t::board_M5StickCPlus2;M5.begin(config);
   M5.Display.setRotation(options.rotation);M5.Display.setBrightness(options.brightness);M5.Display.fillScreen(TFT_BLACK);
   facts.battery=std::max(0,static_cast<int>(M5.Power.getBatteryLevel()));
   facts.width=M5.Display.width();facts.height=M5.Display.height();facts.board=static_cast<int>(M5.getBoard());
-  lv_init();lv_disp_buf_init(&drawBuffer,pixels,nullptr,gar_board::display::width*16);
+  lv_init();lv_disp_buf_init(&drawBuffer,pixels,nullptr,evv_board::display::width*16);
   lv_disp_drv_t driver;lv_disp_drv_init(&driver);driver.hor_res=facts.width;driver.ver_res=facts.height;
   driver.buffer=&drawBuffer;driver.flush_cb=flush;lv_disp_drv_register(&driver);
   sppRx=xStreamBufferCreate(16384,1);
@@ -102,7 +102,7 @@ void poll() {
   if(result)callbacks.authenticated(result>0);
   readUsb();readSpp();
   button(M5.BtnA,'A');button(M5.BtnB,'B');button(M5.BtnPWR,'C');
-  if(M5.BtnPWR.pressedFor(gar_board::power::off_hold_ms))M5.Power.powerOff();
+  if(M5.BtnPWR.pressedFor(evv_board::power::off_hold_ms))M5.Power.powerOff();
   if(now-batteryAt>=10000) {
     batteryAt=now;facts.battery=std::max(0,static_cast<int>(M5.Power.getBatteryLevel()));callbacks.hardware(facts);
   }

@@ -25,7 +25,7 @@ class ProfileTests(unittest.TestCase):
         source = (ROOT / 'arduino/src/Platform.cpp').read_text(encoding='utf-8')
         for forbidden in ('DeviceApplication', 'CompactUi', 'ArduinoJson', 'GarVibe', 'sessionId', 'uiAction'):
             self.assertNotIn(forbidden, source)
-        self.assertIn('gar_board::power::hold_gpio', source)
+        self.assertIn('evv_board::power::hold_gpio', source)
 
 
 if __name__ == '__main__':

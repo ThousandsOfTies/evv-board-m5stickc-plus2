@@ -9,7 +9,7 @@ Productがsubmoduleで固定し、gar-toolsのcompositionから利用します�
 - `arduino/`: LCD、USB、SPP、電池、ボタン、時計のI/O。JSONLやアプリ画面を解釈しません。
 
 資源番号の正本はプロファイルです。gar-toolsがPlatformIOの`[board]`設定と
-`gar_board_config.h`を生成します。SDKやコンパイラー本体は同梱しません。
+`evv_board_config.h`を生成します。SDKやコンパイラー本体は同梱しません。
 M5UnifiedがLCD・ボタンの実際の初期化を担当します。
 
 ProductはBluetoothの表示名、画面の向き・明るさ、アプリとI/Oの接続を指定します。
