@@ -4,5 +4,9 @@
   "name": "M5Stack StickC-Plus2",
   "soc": "ESP32-PICO-V3-02",
   "profiles": {"arduino-esp32": "profiles/arduino-esp32.json"},
-  "documentation": "README.md"
+  "documentation": "README.md",
+  "pinout": {
+    "page": "https://docs.m5stack.com/en/core/StickC-Plus2#pinmap",
+    "image": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1145/pinmap_hat_host.svg"
+  }
 }

@@ -19,3 +19,8 @@ SPPのバイト列・切断・オーバーフローとペアリング通知をca
 資源の出典は[M5Stack公式資料](https://docs.m5stack.com/en/core/StickC-Plus2)です。
 対応する内蔵部品の範囲だけを記載しており、全端子表ではありません。
 この抽出後の実機書き込み試験は未実施です。
+
+## ピン配置（公式資料）
+
+- [M5Stack StickC-Plus2 PinMap](https://docs.m5stack.com/en/core/StickC-Plus2#pinmap)
+- [公式ピン配置図（SVG）](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1145/pinmap_hat_host.svg)
